@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>MELARA | Luxury Fashion Sourcing</title>
+<link rel="stylesheet" href="style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+
+  <div class="hero-content">
+    <img src="logo.jpeg" alt="logo">
+    <h1>MELARA ✨</h1>
+    <p class="tagline">
+      Where style meets intention.  
+      Authentic luxury pieces delivered with excellence.
+    </p>
+
+    <!-- prefilled message -->
+     
+    <a href="https://wa.link/dv9psu?text=Hi%20Melara%20I%20want%20to%20order%20a%20fashion%20item"
+       class="cta">
+       Chat on WhatsApp →
+    </a>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section>
+<video autoplay muted>
+    <source src="intro.mp4" type="video/mp4">
+  </video>
+
+<h2>Welcome to MELARA</h2>
+<p>
+We carefully curate authentic sneakers, shoes, polos, premium fashion pieces and accessories.
+Every request is personal. Every delivery is thoughtful.
+</p>
+</section>
+
+<!-- PRODUCTS -->
+<section>
+<h2>Price Range</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="snickers1.jpeg">
+<p>Sneakers</p>
+<p class="price">₦25k–₦30k</p>
+</div>
+
+<div class="card">
+<img src="coperate.jpeg">
+<p>Corporate Shoes</p>
+<p class="price">₦30k–₦35k</p>
+</div>
+
+<div class="card">
+<img src="heels1.jpeg">
+<p>Heels</p>
+<p class="price">₦20k–₦30k</p>
+</div>
+
+<div class="card">
+<img src="polo1.jpeg">
+<p>Polos</p>
+<p class="price">₦13k–₦15k</p>
+</div>
+
+</div>
+</section>
+
+<!-- GALLERY -->
+<section>
+<h2>Gallery</h2>
+<div class="slider">
+  <div class="slides" id="slides">
+    <img src="snickers.jpeg">
+    <img src="heels.jpeg">
+    <img src="polo.jpeg">
+
+  </div>
+</div>
+</section>
+
+<!-- ORDER FORM -->
+<section>
+<h2>Place an Order</h2>
+
+<form onsubmit="sendToWhatsApp(event)">
+  <input id="name" placeholder="Your Name" required>
+  <input id="item" placeholder="Item Needed" required>
+  <input id="size" placeholder="Size">
+  <textarea id="note" placeholder="Extra notes"></textarea>
+  <button type="submit">Send Order → WhatsApp</button>
+</form>
+</section>
+
+<footer>
+© 2026 MELARA Luxury Sourcing
+</footer>
+
+<script>
+/* slider auto move */
+let index = 0;
+const slides = document.getElementById('slides');
+
+setInterval(()=>{
+  index = (index+1)%3;
+  slides.style.transform = `translateX(-${index*100}%)`;
+},3000);
+
+
+/* form -> whatsapp */
+function sendToWhatsApp(e){
+  e.preventDefault();
+
+  let name = document.getElementById('name').value;
+  let item = document.getElementById('item').value;
+  let size = document.getElementById('size').value;
+  let note = document.getElementById('note').value;
+
+  let message =
+  `Hello Melara,%0A%0AName: ${name}%0AItem: ${item}%0ASize: ${size}%0ANote: ${note}`;
+
+  window.open(`https://wa.link/dv9psu?text=${message}`);
+}
+</script>
+
+</body>
+</html>
